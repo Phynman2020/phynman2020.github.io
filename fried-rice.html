@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fried Rice</title>
+
+  <!-- CSS: how it looks -->
+  <style>
+    body {
+      background: seashell;
+      font-family: sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px lightgray;
+      width: 300px;
+      margin: 30px auto;
+    }
+
+    button {
+      background: tomato;
+      color: white;
+      padding: 16px 28px;
+      border-radius: 12px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HTML: what's on the page -->
+  <div class="card">
+    <h1>Fried Rice</h1>
+    <p>Hot and fresh, $8</p>
+    <button>Add to order</button>
+    <p>Items: <span>0</span></p>
+  </div>
+
+  <!-- JavaScript: what it does -->
+  <script>
+    let count = 0;
+    const button = document.querySelector("button");
+    const items = document.querySelector("span");
+
+    button.onclick = function () {
+      count = count + 1;
+      items.textContent = count;
+    };
+  </script>
+</body>
+</html>
