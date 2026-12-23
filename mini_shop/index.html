@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mini Shop</title>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=DM+Serif+Display&display=swap">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <p class="demo-banner">Demo website: this is a practice project, not a real shop. No order is sent and no payment is taken. Please don't enter real personal details.</p>
+
+        <header>
+            <div class="header-content">
+                <h1>Mini Shop</h1>
+                <p>Fresh Chinese food, made to order</p>
+                <div class="info">
+                    <span>Open 4pm – 11pm</span>
+                    <span>Closed Tuesdays</span>
+                    <span id="minimum-info"></span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section>
+                <input type="search" id="search" placeholder="Search dishes" aria-label="Search dishes">
+                <nav id="category-nav"></nav>
+                <div id="menu-list"></div>
+            </section>
+
+            <aside id="cart">
+                <h2>Your Cart</h2>
+                <div id="cart-list"></div>
+                <p class="line"><span>Items</span> <span id="count">0</span></p>
+                <p class="line"><span>Delivery</span> <span>£<span id="fee">0</span></span></p>
+                <p class="line total-line"><span>Total</span> <span>£<span id="total">0</span></span></p>
+                <p id="delivery-hint" hidden></p>
+                <button class="clear" onclick="clearCart()">Clear cart</button>
+
+                <h2>Your Details</h2>
+                <form id="order-form">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required>
+
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" required>
+
+                    <div>
+                        <label><input type="radio" name="method" value="delivery" checked> Delivery</label>
+                        <label><input type="radio" name="method" value="collection"> Collection</label>
+                    </div>
+
+                    <div id="address-field">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" required>
+                    </div>
+
+                    <button type="submit">Place order</button>
+                </form>
+                <p id="form-message"></p>
+            </aside>
+        </main>
+
+        <a href="#cart" id="cart-bar" hidden></a>
+
+        <dialog id="confirm-dialog">
+            <h2>Check your order</h2>
+            <p id="confirm-text"></p>
+            <button class="clear" id="back-button">Back</button>
+            <button id="confirm-button">Confirm order</button>
+        </dialog>
+
+        <script src="script.js"></script>
+    </body>
+</html>
