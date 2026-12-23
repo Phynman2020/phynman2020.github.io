@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Menu</title>
+
+  <!-- CSS: how it looks -->
+  <style>
+    body {
+      background: seashell;
+      font-family: sans-serif;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    #menu {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px lightgray;
+      width: 160px;
+    }
+
+    button {
+      background: tomato;
+      color: white;
+      padding: 16px 28px;
+      border-radius: 12px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HTML: one empty box for the cards -->
+  <h1>Our Menu</h1>
+  <div id="menu"></div>
+
+  <!-- JavaScript: the list, and the loop -->
+  <script>
+    const menu = [
+      { name: "Fried Rice", price: "$8" },
+      { name: "Noodles", price: "$9" },
+      { name: "Dumplings", price: "$6" },
+      { name: "Spring Rolls", price: "$5" }
+    ];
+
+    const list = document.querySelector("#menu");
+
+    for (const dish of menu) {
+      list.innerHTML += `
+        <div class="card">
+          <h2>${dish.name}</h2>
+          <p>${dish.price}</p>
+          <button>Add to order</button>
+        </div>`;
+    }
+  </script>
+</body>
+</html>
