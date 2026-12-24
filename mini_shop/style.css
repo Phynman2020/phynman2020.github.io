@@ -333,3 +333,12 @@ html {
     font-size: 15px;
     text-align: center;
 }
+
+.info #open-status {
+    background-color: #444444;
+    font-weight: bold;
+}
+
+.info #open-status.open {
+    background-color: #1e7a3c;
+}

@@ -3,6 +3,15 @@ const DELIVERY_MINIMUM = 15;
 
 document.querySelector("#minimum-info").textContent = `Delivery from £${DELIVERY_MINIMUM}`;
 
+const now = new Date();
+const day = now.getDay();
+const hour = now.getHours();
+const isOpen = day !== 2 && hour >= 16 && hour < 23;
+
+const openStatus = document.querySelector("#open-status");
+openStatus.textContent = isOpen ? "Open now" : "Closed now";
+openStatus.classList.toggle("open", isOpen);
+
 const menu = [
     {
         id: 1, name: "Spring Rolls", price: 4.50, category: "Starters",
@@ -282,6 +291,9 @@ document.querySelector("#back-button").addEventListener("click", function () {
 document.querySelector("#confirm-button").addEventListener("click", function () {
     const name = document.querySelector("#name").value;
     document.querySelector("#form-message").textContent = `Thank you, ${name}! This is a demo, so no order was sent.`;
+    orderForm.reset();
+    addressField.hidden = false;
+    addressInput.required = true;
     clearCart();
     confirmDialog.close();
 });
