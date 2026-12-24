@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Menu</title>
+
+  <!-- CSS: how it looks -->
+  <style>
+    body {
+      background: seashell;
+      font-family: sans-serif;
+      padding-bottom: 90px; /* room for the order bar */
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    #menu {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px lightgray;
+      width: 160px;
+    }
+
+    button {
+      background: tomato;
+      color: white;
+      padding: 16px 28px;
+      border-radius: 12px;
+      border: none;
+    }
+
+    #cart {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: darkslategray;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HTML: one empty box for the cards, one bar for the order -->
+  <h1>Our Menu</h1>
+  <div id="menu"></div>
+  <div id="cart">Your order is empty</div>
+
+  <!-- JavaScript: the list, the function, and the loop -->
+  <script>
+    const menu = [
+      { name: "Fried Rice", price: 8 },
+      { name: "Noodles", price: 9 },
+      { name: "Dumplings", price: 6 },
+      { name: "Spring Rolls", price: 5 }
+    ];
+
+    const list = document.querySelector("#menu");
+    const cart = document.querySelector("#cart");
+
+    let count = 0;
+    let total = 0;
+
+    function add(dish) {
+      count += 1;
+      total += dish.price;
+      cart.textContent = `Items: ${count}, Total: $${total}`;
+    }
+
+    for (const dish of menu) {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h2>${dish.name}</h2>
+        <p>$${dish.price}</p>
+        <button>Add to order</button>`;
+
+      const button = card.querySelector("button");
+      button.onclick = function () {
+        add(dish);
+      };
+      list.append(card);
+    }
+  </script>
+</body>
+</html>
